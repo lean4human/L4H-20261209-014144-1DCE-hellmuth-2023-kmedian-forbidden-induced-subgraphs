@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014144-1DCE-hellmuth-2023-kmedian-forbidden-induced-subgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every $k$-median graph that is not a median graph contain an induced copy of $Q_3^-$ or $K_{2,3}$? Here $Q_3^-$ is the graph obtained by deleting one vertex and its incident edges from the 3-dimensional cube $Q_3$. The graph $K_{2,3}$ is complete bipartite with parts of sizes two and three.",
+          "title": "Hellmuth and Thekkumpadan Puthiyaveedu’s Problem 1 on induced subgraphs of non-median k-median graphs",
+          "value": "Among graphs with a medico vertex, the question asks for a small induced subgraph in each case where the median property fails. The written answer finds the deleted cube in the nonmodular case and the complete bipartite graph in the modular non-median case."
+        },
+        "zh": {
+          "statement": "每个不是中位图的 $k$-中位图，是否都含有同构于 $Q_3^-$ 或 $K_{2,3}$ 的诱导子图？其中 $Q_3^-$ 由三维超立方体 $Q_3$ 删除一个顶点及其关联边得到。$K_{2,3}$ 是两部分大小分别为 2 和 3 的完全二部图。",
+          "title": "Hellmuth 与 Thekkumpadan Puthiyaveedu 关于非中位 k-中位图中诱导子图的问题 1",
+          "value": "在具有中位一致顶点的图中，此题考察缺少中位性质时能否保证出现指定的小型诱导子图。书面解答证明，非模情形必含删去一顶点的三维立方体，模但非中位的情形必含指定的完全二部图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marc Hellmuth",
+          "Sandhya Thekkumpadan Puthiyaveedu"
+        ],
+        "locator": "arXiv:2304.06453v1, §4, Problem 1, printed and PDF p. 10",
+        "path": "README.md",
+        "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu first posed the question in the 2023 preprint. Their Corollary 5.16 gives the induced K₂,₃ conclusion for modular graphs. In Theorem 1.2 of arXiv:2612.06800v1, Meilin Yan, Yan-Ting Xie, Zhaoman Huang and Shou-Jun Xu prove that every Q₃⁻-free k-median graph is modular, then obtain the full affirmative answer using the characterization of median graphs as modular and K₂,₃-free.",
+        "revision": "269ca82edbb1798e0c014a81da018f347b9b5217",
+        "sha256": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35"
+      },
+      "state": "preparing",
+      "target_digest": "42dc69d9bc08e02e5593264408b4fdd0147898e806a7bb7d388b786e19cd64c2"
+    }
+  }
 }
