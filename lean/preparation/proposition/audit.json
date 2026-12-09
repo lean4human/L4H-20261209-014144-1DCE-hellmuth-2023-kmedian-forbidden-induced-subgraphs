@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A positive k excludes an empty medico set. The connected one-vertex graph is median and satisfies the implication.",
+      "clause": "finite-graph-and-positive-k",
+      "conclusion": "The graph is in the source domain.",
+      "definitions": "SimpleGraph is undirected and loopless. Finite V imposes finite cardinality.",
+      "dependencies": "Mathlib SimpleGraph, Finite and Connected.",
+      "hypotheses": "Connectedness is given, as in Observation 3.2 for k-median graphs.",
+      "nonvacuity": "K₂,₃ and Q₃⁻ are finite connected non-median examples in Figure 1.",
+      "quantifiers": "All finite vertex types, all simple graphs and all positive natural k are quantified over.",
+      "scope_and_credit": "arXiv:2304.06453v1 §2 p. 2, Definition 3.1 p. 3 and Observation 3.2 p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For coincident endpoints the common median is the repeated vertex, uniquely, by distance zero iff equality. Including repeated triples is equivalent to the distinct-triple definition.",
+      "clause": "triple-median-and-medico",
+      "conclusion": "The unique-existence condition is the medico definition.",
+      "definitions": "hellmuthIsTripleMedian is precisely the conjunction of the three pairwise shortest-path distance equalities.",
+      "dependencies": "Mathlib SimpleGraph.dist and ExistsUnique.",
+      "hypotheses": "Connectedness ensures the natural-valued graph distance is finite and avoids the zero value for unreachable pairs.",
+      "nonvacuity": "Figure 1 gives examples of medico vertices in non-median graphs.",
+      "quantifiers": "For every pair of vertices a unique common median exists at the chosen root.",
+      "scope_and_credit": "§2 p. 2 defines median by the three equalities. Introduction p. 1 and Definition 3.1 p. 3 define medico.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k greater than the vertex count the injection premise fails. The k=1 case and every higher feasible k are included.",
+      "clause": "at-least-k-and-nonmedian",
+      "conclusion": "The antecedent is precisely a non-median k-median graph.",
+      "definitions": "The subtype contains exactly the medico vertices. Medianity is the universal medico condition.",
+      "dependencies": "Function.Embedding and the preceding medico definition.",
+      "hypotheses": "At least k vertices satisfy the predicate and at least one vertex fails it.",
+      "nonvacuity": "K₂,₃ is a 2-median graph and Q₃⁻ a 4-median graph, both non-median.",
+      "quantifiers": "Existence of an injection of Fin k supplies k distinct medico vertices. Every graph and every positive k is covered.",
+      "scope_and_credit": "Introduction p. 1 explicitly states |W| ≥ k. Observation 3.2 and Proposition 3.3 p. 4 confirm the medianity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any deleted cube vertex yields an isomorphic deleted cube by coordinate flips. No convexity or isometry restriction is added.",
+      "clause": "induced-copies",
+      "conclusion": "The image is an induced copy of Q₃⁻ or K₂,₃.",
+      "definitions": "The Boolean triple subtype deletes 111 and its adjacency differs at exactly one coordinate. Complete bipartite graph on Fin 2 and Fin 3 has the specified parts. RelEmbedding is injective and reflects as well as preserves adjacency.",
+      "dependencies": "Mathlib SimpleGraph.Embedding is RelEmbedding of adjacency. completeBipartiteGraph uses Sum and opposite-side adjacency.",
+      "hypotheses": "The same non-median k-median hypotheses apply to the disjunction.",
+      "nonvacuity": "Figure 1(a,b) of the original and follow-up show the two witness graphs.",
+      "quantifiers": "For every eligible graph one of the two finite graphs admits an induced graph embedding.",
+      "scope_and_credit": "§2 p. 2 defines the two graphs and induced exclusion. §4 Problem 1 p. 10 asks precisely the disjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6eb5ae3c37bd1a50e630452c073e7c573aeded3c97ecf9d1f89503ff973d0c1c",
+  "repository": "lean4human/L4H-20261209-014144-1DCE-hellmuth-2023-kmedian-forbidden-induced-subgraphs",
+  "reviewer_operation": "site-review-N51mxZi0uGbFbTnIDbi1tHqMYKmdLnyS_ennQT8-yIs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the fixed arXiv:2304.06453v1 and arXiv:2612.06800v1 PDFs, the frozen README and portal preparation, the actual frozen Target.lean, and the original bilingual request. The three distance equalities agree with the original interval definition, and every distinct-triple condition agrees with the all-pairs condition under connectedness. The original positive k condition means at least k medicos. Every vertex being a medico is equivalent to medianity. The two induced witnesses are encoded by injective adjacency-reflecting graph embeddings. Corollary 5.16 in the original has a modularity hypothesis, while the frozen proposition correctly states the unrestricted problem. The follow-up Theorem 1.2 proves precisely this positive answer by Q₃⁻-free modularity and the modular K₂,₃-free median characterization. No complete Lean solution for this target has been identified. The frozen target compiles and matches its management digest.",
+  "source_digest": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35",
+  "target_id": "proposition"
+}

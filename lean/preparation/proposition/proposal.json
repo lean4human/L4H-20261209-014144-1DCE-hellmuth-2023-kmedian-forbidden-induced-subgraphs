@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple, undirected and connected, and $k$ is an arbitrary positive integer.",
+      "id": "finite-graph-and-positive-k",
+      "lean_fragment": "∀ (V : Type u) [Finite V] (G : SimpleGraph V) (k : ℕ),\n    0 < k → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A median of a triple $x,y,z$ is a vertex lying on a shortest path between each of the three pairs.",
+      "id": "triple-median-and-medico",
+      "lean_fragment": "∀ x y : V, ∃! m : V, hellmuthIsTripleMedian G root x y m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $k$-median graph has at least $k$ distinct medico vertices. A median graph has a unique median for every triple.",
+      "id": "at-least-k-and-nonmedian",
+      "lean_fragment": "Nonempty (Fin k ↪ {v : V // hellmuthIsMedico G v}) →\n    (¬ ∀ v : V, hellmuthIsMedico G v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $Q_3^-$ is the graph obtained by deleting one vertex and its incident edges from the 3-dimensional cube $Q_3$. The graph $K_{2,3}$ is complete bipartite with parts of sizes two and three.",
+      "id": "induced-copies",
+      "lean_fragment": "Nonempty (hellmuthDeletedCube ↪g G) ∨\n      Nonempty (completeBipartiteGraph (Fin 2) (Fin 3) ↪g G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-269ca82edbb1798e0c014a81da018f347b9b5217",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete induced-copy disjunction for arbitrary positive k and finite connected simple graphs. The affirmative answer has been established in writing.",
+      "credit": "Marc Hellmuth and Sandhya Thekkumpadan Puthiyaveedu, arXiv:2304.06453v1 (13 April 2023), §4 Problem 1, p. 10. Their Corollary 5.16 addresses modular graphs. Meilin Yan, Yan-Ting Xie, Zhaoman Huang and Shou-Jun Xu, arXiv:2612.06800v1 (4 December 2026), Theorem 1.2 p. 3 and proof p. 9, give the complete affirmative written answer.",
+      "motivation": "Problem 1 asks whether the failure of medianity in a finite k-median graph always gives one of two small induced subgraphs.",
+      "statement": "Does every $k$-median graph that is not a median graph contain an induced copy of $Q_3^-$ or $K_{2,3}$? Here $Q_3^-$ is the graph obtained by deleting one vertex and its incident edges from the 3-dimensional cube $Q_3$. The graph $K_{2,3}$ is complete bipartite with parts of sizes two and three.",
+      "title": "Hellmuth and Thekkumpadan Puthiyaveedu’s Problem 1 on induced subgraphs of non-median k-median graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标针对任意正整数 k 及有限连通简单图陈述完整的诱导子图析取命题。已有完整肯定的书面解答。",
+      "credit": "Marc Hellmuth 与 Sandhya Thekkumpadan Puthiyaveedu 在 arXiv:2304.06453v1（2023 年 4 月 13 日）第 4 节问题 1、第 10 页提出原题。推论 5.16 解决模图情形。Meilin Yan、Yan-Ting Xie、Zhaoman Huang 与 Shou-Jun Xu 在 arXiv:2612.06800v1（2026 年 12 月 4 日）定理 1.2（第 3 页，证明见第 9 页）给出完整肯定的书面解答。",
+      "motivation": "原文问题 1 询问有限 k-中位图缺乏中位性质时，是否必含两种指定的小型诱导子图之一。",
+      "statement": "每个不是中位图的 $k$-中位图，是否都含有同构于 $Q_3^-$ 或 $K_{2,3}$ 的诱导子图？其中 $Q_3^-$ 由三维超立方体 $Q_3$ 删除一个顶点及其关联边得到。$K_{2,3}$ 是两部分大小分别为 2 和 3 的完全二部图。",
+      "title": "Hellmuth 与 Thekkumpadan Puthiyaveedu 关于非中位 k-中位图中诱导子图的问题 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014144-1DCE-hellmuth-2023-kmedian-forbidden-induced-subgraphs",
+  "review_scope": {
+    "boundary_cases": "Disconnected graphs are excluded by the connectedness required of k-median graphs. Repeated triple vertices do not strengthen the medico condition. An impossible cardinality premise makes the implication vacuous.",
+    "correspondence": {
+      "conclusion": "At least one of the two named graphs admits an adjacency-preserving and adjacency-reflecting injective map into G.",
+      "correspondence": "For connected graphs natural-valued distances are shortest-walk lengths. A shortest walk has no repeated vertex, and the three equalities characterize a common shortest-path vertex. Coincident triples have the unique repeated vertex as median. The Fin k embedding captures the source cardinality condition and SimpleGraph.Embedding has induced image.",
+      "definitions": "The three distance equalities, unique median predicate, subtype of medico vertices, and two induced embeddings encode the source definitions.",
+      "hypotheses": "The target quantifies over finite connected simple undirected graphs with positive k, at least k medico vertices, and failure of medianity.",
+      "reviewer": "site-review-N51mxZi0uGbFbTnIDbi1tHqMYKmdLnyS_ennQT8-yIs",
+      "scope": "The complete 2023 Problem 1, including modular and nonmodular cases. The 2023 Problems 2 and 3 and the 2026 Problems 5.1 and 5.2 have distinct objectives. The 2026 Theorem 1.2 answers this exact question.",
+      "source_statement": "arXiv:2304.06453v1 §4, Problem 1, p. 10: Does every k-median graph that is not a median graph contain an induced Q₃⁻ or K₂,₃?"
+    },
+    "dependencies": "Mathlib SimpleGraph.Basic and Metric, with graph embeddings as RelEmbedding. The literal frozen Target.lean compiled independently with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Every finite vertex type and every positive natural k. The finite witness graphs have seven and five vertices.",
+    "nonvacuity": "The original paper Figure 1 gives non-median k-median graphs K₂,₃ and Q₃⁻, satisfying this implication with the respective induced copy.",
+    "preparer": "site-publication-269ca82edbb1798e0c014a81da018f347b9b5217",
+    "reviewer": "site-review-N51mxZi0uGbFbTnIDbi1tHqMYKmdLnyS_ennQT8-yIs",
+    "source_sha256": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35",
+    "target_digest": "42dc69d9bc08e02e5593264408b4fdd0147898e806a7bb7d388b786e19cd64c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marc Hellmuth",
+      "Sandhya Thekkumpadan Puthiyaveedu"
+    ],
+    "locator": "arXiv:2304.06453v1, §4, Problem 1, printed and PDF p. 10",
+    "path": "README.md",
+    "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu first posed the question in the 2023 preprint. Their Corollary 5.16 gives the induced K₂,₃ conclusion for modular graphs. In Theorem 1.2 of arXiv:2612.06800v1, Meilin Yan, Yan-Ting Xie, Zhaoman Huang and Shou-Jun Xu prove that every Q₃⁻-free k-median graph is modular, then obtain the full affirmative answer using the characterization of median graphs as modular and K₂,₃-free.",
+    "revision": "269ca82edbb1798e0c014a81da018f347b9b5217",
+    "sha256": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35"
+  },
+  "source_digest": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35",
+  "sources": {
+    "README.md": {
+      "sha256": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\nuniverse u\n\n/-- A vertex simultaneously on shortest paths for all three pairs. -/\ndef hellmuthIsTripleMedian {V : Type u} (G : SimpleGraph V) (x y z m : V) : Prop :=\n  G.dist x m + G.dist m y = G.dist x y ∧\n  G.dist x m + G.dist m z = G.dist x z ∧\n  G.dist y m + G.dist m z = G.dist y z\n\n/-- A median-consistent vertex, also called a medico. -/\ndef hellmuthIsMedico {V : Type u} (G : SimpleGraph V) (root : V) : Prop :=\n  ∀ x y : V, ∃! m : V, hellmuthIsTripleMedian G root x y m\n\n/-- The Boolean triples other than the deleted cube vertex (1, 1, 1). -/\nabbrev HellmuthDeletedCubeVertex := {v : Fin 3 → Bool // v ≠ fun _ => true}\n\n/-- The induced graph on the seven remaining vertices of the 3-cube. -/\ndef hellmuthDeletedCube : SimpleGraph HellmuthDeletedCubeVertex where\n  Adj x y := ∃! i : Fin 3, x.val i ≠ y.val i\n  symm := ⟨by\n    intro x y h\n    obtain ⟨i, hi, huniq⟩ := h\n    exact ⟨i, Ne.symm hi, fun j hj => huniq j (Ne.symm hj)⟩⟩\n  loopless := ⟨by\n    intro x h\n    obtain ⟨i, hi, _⟩ := h\n    exact hi rfl⟩\n\n/-- Hellmuth and Thekkumpadan Puthiyaveedu, Problem 1. Graph embeddings give\ninduced copies by preserving and reflecting adjacency. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Finite V] (G : SimpleGraph V) (k : ℕ),\n    0 < k → G.Connected →\n    Nonempty (Fin k ↪ {v : V // hellmuthIsMedico G v}) →\n    (¬ ∀ v : V, hellmuthIsMedico G v) →\n    Nonempty (hellmuthDeletedCube ↪g G) ∨\n      Nonempty (completeBipartiteGraph (Fin 2) (Fin 3) ↪g G)\n",
+    "state": "preparing",
+    "target_digest": "42dc69d9bc08e02e5593264408b4fdd0147898e806a7bb7d388b786e19cd64c2"
+  },
+  "target_id": "proposition"
+}

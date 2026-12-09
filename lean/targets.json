@@ -24,6 +24,30 @@
           "value": "在具有中位一致顶点的图中，此题考察缺少中位性质时能否保证出现指定的小型诱导子图。书面解答证明，非模情形必含删去一顶点的三维立方体，模但非中位的情形必含指定的完全二部图。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected graphs are excluded by the connectedness required of k-median graphs. Repeated triple vertices do not strengthen the medico condition. An impossible cardinality premise makes the implication vacuous.",
+        "correspondence": {
+          "conclusion": "At least one of the two named graphs admits an adjacency-preserving and adjacency-reflecting injective map into G.",
+          "correspondence": "For connected graphs natural-valued distances are shortest-walk lengths. A shortest walk has no repeated vertex, and the three equalities characterize a common shortest-path vertex. Coincident triples have the unique repeated vertex as median. The Fin k embedding captures the source cardinality condition and SimpleGraph.Embedding has induced image.",
+          "definitions": "The three distance equalities, unique median predicate, subtype of medico vertices, and two induced embeddings encode the source definitions.",
+          "hypotheses": "The target quantifies over finite connected simple undirected graphs with positive k, at least k medico vertices, and failure of medianity.",
+          "reviewer": "site-review-N51mxZi0uGbFbTnIDbi1tHqMYKmdLnyS_ennQT8-yIs",
+          "scope": "The complete 2023 Problem 1, including modular and nonmodular cases. The 2023 Problems 2 and 3 and the 2026 Problems 5.1 and 5.2 have distinct objectives. The 2026 Theorem 1.2 answers this exact question.",
+          "source_statement": "arXiv:2304.06453v1 §4, Problem 1, p. 10: Does every k-median graph that is not a median graph contain an induced Q₃⁻ or K₂,₃?"
+        },
+        "dependencies": "Mathlib SimpleGraph.Basic and Metric, with graph embeddings as RelEmbedding. The literal frozen Target.lean compiled independently with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Every finite vertex type and every positive natural k. The finite witness graphs have seven and five vertices.",
+        "evidence": {
+          "audit_sha256": "b04615746ef6b567409a5f9894cf2325f84b6b308ab5cd7bb725c1b7f7fce7fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6eb5ae3c37bd1a50e630452c073e7c573aeded3c97ecf9d1f89503ff973d0c1c"
+        },
+        "nonvacuity": "The original paper Figure 1 gives non-median k-median graphs K₂,₃ and Q₃⁻, satisfying this implication with the respective induced copy.",
+        "preparer": "site-publication-269ca82edbb1798e0c014a81da018f347b9b5217",
+        "reviewer": "site-review-N51mxZi0uGbFbTnIDbi1tHqMYKmdLnyS_ennQT8-yIs",
+        "source_sha256": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35",
+        "target_digest": "42dc69d9bc08e02e5593264408b4fdd0147898e806a7bb7d388b786e19cd64c2"
+      },
       "source": {
         "authors": [
           "Marc Hellmuth",
@@ -35,7 +59,7 @@
         "revision": "269ca82edbb1798e0c014a81da018f347b9b5217",
         "sha256": "b73d678657beecf2aa5dae8730e1517055bc7df5620a848f64cc779dd968aa35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "42dc69d9bc08e02e5593264408b4fdd0147898e806a7bb7d388b786e19cd64c2"
     }
   }
